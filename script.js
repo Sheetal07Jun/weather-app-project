@@ -93,7 +93,7 @@ async function fetchWeatherByCoords(lat, lon) {
         const res = await fetch(
             `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`
         );
-        if(!res.ok) throw new error("Unable to fetch weather.");
+        if(!res.ok) throw new Error("Unable to fetch weather.");
 
         const data = await res.json();
         displayWeather(data);
