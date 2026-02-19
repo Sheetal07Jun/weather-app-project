@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast-Weather App</title>
+    <!-- TAilwind CDN -->
+     <script src="https://cdn.tailwindcss.com"></script>
+     <style>
+        body{
+            transition: background 0.5s ease;
+        }
+        #rainOverlay{
+            position: fixed;
+            inset: 0;
+            background: url('https://i.ibb.co/3v1pZKk/rain.gif');
+            background-size: cover;
+            opacity: 0.25;
+            pointer-events: none;
+            display: none;
+            z-index: 1;
+
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+        animation: fadeIn 0.8s ease forwards;
+        }
+
+     </style>
+</head>
+    <body class="min-h-screen bg-gradient-to-br from-blue-500 via-indigo-600 to-purple-700 flex items-center justify-center p-4 transition-all duration-500">
+      <div id="rainOverlay"></div> 
+  <!-- Main Glass Card -->
+  <div class="w-full max-w-5xl bg-white/20 backdrop-blur-xl rounded-3xl shadow-2xl p-6 md:p-10 text-white animate-fadeIn">
+
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <h1 class="text-3xl md:text-4xl font-extrabold tracking-wide">
+        🌤 SkyCast Weather
+      </h1>
+      <p class="text-sm opacity-80 mt-2">Real-time weather & 5-day forecast</p>
+    </div>
+
+  
+        <!-- Search Section -->
+    <div class="flex flex-col md:flex-row gap-3 md:gap-4 mb-6">
+        <input id="cityInput" type="text" placeholder="Enter city name..." class="flex-1 p-3 rounded-xl text-black focus:ring-2 focus:ring-yellow-400 outline-none text-sm sm:text-base ">
+        
+        <button id="searchBtn" class="bg-blue-600 hover:bg-blue-700 px-4 py-3 rounded-xl font-semibold text-sm sm:text-base transition transform hover:scale-105">Search</button>
+
+        <button id="locationBtn" class="bg-green-600 hover:bg-green-700 px-5 py-3 rounded-xl font-semibold text-sm sm:text-base transition transform hover:scale-105">Use Current Location</button>
+    </div>
+
+     <!-- Recent Cities Dropdown -->
+    <div id="recentContainer" class="hidden mb-6">
+        <select id="recentCities" class="w-full p-3 rounded-xl text-black focus:ring-2 focus:ring-blue-400 outline-none"></select>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loader" class="hidden text-center my-6">
+        <div class="animate-spin rounded-full h-12 w-12 border-t-4 border-yellow-400 border-opacity-75"></div>
+        <p class="mt-2">Fetching weather data...</p>
+    </div>
+
+    <!-- Current Weather -->
+     <div id="weatherContainer" class="hidden text-center px-2">
+
+            <h2 id="cityName" class="text-xl sm:text-2xl md:text-3xl font-bold"></h2>
+            <p id="weatherDescription" class="capitalize opacity-80 text-sm sm:text-base"></p>
+
+        <div class="flex justify-center items-center mt-4 gap-3 sm:gap-4">
+            <span id="temperature" class="text-4xl sm:text-5xl md:text-6xl font-extrabold"></span>
+            <button id="toggleUnit" class="bg-yellow-400 text-black px-3 py-1 rounded-lg text-sm sm:text-base font-semibold hover:bg-yellow-500 transition">°F</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-10 mt-6 text-sm sm:text-lg">
+            <div class="flex flex-col items-center">
+                <span class="text-2xl">💧</span>
+                <span id="humidity"></span>
+                <span class="text-xs opacity-70">Humidity</span>
+        </div>
+
+        <div class="flex flex-col items-center">
+          <span class="text-xl">🌬</span>
+          <span id="wind"></span>
+          <span class="text-xs opacity-70">Wind</span>
+        </div>
+      </div>
+
+     </div>
+
+     <!-- Forecast -->
+      <div id="forecastContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mt-10"></div>
+
+      <!-- Error Message -->
+       <div id="errorMsg" class="hidden mt-6 bg-red-600/80 backdrop-blur-md text-white p-4 rounded-xl text-center shadow-lg transition-all duration-300"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
